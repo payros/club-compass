@@ -1,4 +1,5 @@
 'use client'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import useChildren from '@/hooks/useChildren'
 import useClubYears from '@/hooks/useClubYears'
@@ -13,7 +14,9 @@ export default function View() {
   const { clubYears, loading: loadingClubYears } = useClubYears()
   const { parents, loading: loadingParents } = useParents()
   const { staff, loading: loadingStaff } = useStaff()
-  const { awards, loading: loadingAwards } = useAwards()
+  const [awardsFilter, setAwardsFilter] = useState('')
+  const [awardsSort, setAwardsSort] = useState({ by: null, direction: 'asc' })
+  const { awards, loading: loadingAwards } = useAwards(null, { ...awardsSort, filter: awardsFilter })
 
   const latestClubYearLabel = clubYears?.[0]?.label
 
@@ -104,6 +107,11 @@ export default function View() {
       data: awards,
       loading: loadingAwards,
       onRowClick: (item) => router.push(`/awards/${item.id}`),
+      searchPlaceholder: 'Search by name...',
+      sortBy: awardsSort.by,
+      sortDirection: awardsSort.direction,
+      handleSort: (by) =>
+        setAwardsSort((prev) => ({ by, direction: prev.by === by && prev.direction === 'asc' ? 'desc' : 'asc' })),
     },
   ]
 

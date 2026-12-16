@@ -24,13 +24,19 @@ const View = ({
   const [sortBy, setSortBy] = useState({
     children: { by: null, direction: 'asc' },
     events: { by: null, direction: 'asc' },
+    awards: { by: null, direction: 'asc' },
   })
 
   const { children, loading: loadingChildren } = useChildren(clubYear, sortBy.children, initialChildren)
   const { events, loadingEvents } = useEvents(clubYearLabel, sortBy.events, initialEvents)
   const { staff, loading: loadingStaff } = useStaff(clubYearLabel, initialStaff)
   const { classes, loading: loadingClasses } = useClasses(clubYearLabel, initialClasses)
-  const { awards, loading: loadingAwards } = useAwards(clubYearLabel, initialAwards)
+  const [awardsFilter, setAwardsFilter] = useState('')
+  const { awards, loading: loadingAwards } = useAwards(
+    clubYearLabel,
+    { ...sortBy.awards, filter: awardsFilter },
+    initialAwards
+  )
 
   const expiringCertificates = staff.filter((s) => s.certificateStatus === 'expiring').length
 
@@ -152,13 +158,18 @@ const View = ({
       badge: awards?.length ?? 0,
       headers: [
         { key: 'patchImageUrl', label: '', sortable: false, type: 'image' },
-        { key: 'name', label: 'Name', sortable: false },
-        { key: 'level', label: 'Level', sortable: false },
+        { key: 'name', label: 'Name', sortable: true },
+        { key: 'level', label: 'Level', sortable: true },
       ],
       data: awards,
       width: 'medium',
       loading: loadingAwards,
+      sortBy: sortBy.awards.by,
+      sortDirection: sortBy.awards.direction,
+      handleSort: (by) => handleSorting(by, 'awards'),
       onRowClick: (item) => router.push(`/${clubYearLabel}/awards/${item.id}`),
+      handleSearch: (val) => setAwardsFilter(val),
+      searchPlaceholder: 'Search by name...',
     },
   ]
 
