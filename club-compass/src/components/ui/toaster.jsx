@@ -5,7 +5,9 @@ import { Toaster as ChakraToaster, Portal, Spinner, Stack, Toast, createToaster 
 
 export const toaster = createToaster({
   // Not bottom: iOS browsers tint their bottom toolbar with the color of fixed elements at the bottom edge.
+  // Offset from the top so the toast doesn't touch the edge and tint the top bar either.
   placement: 'top-end',
+  offsets: { top: '6rem', right: '1rem', bottom: '1rem', left: '1rem' },
   pauseOnPageIdle: true,
 })
 
