@@ -7,7 +7,10 @@ function useClasses(clubYearLabel, initialData = null) {
   const [loading, setLoading] = useState(initialData === null)
 
   function transform(raw) {
-    return raw.map((c) => ({
+    const sorted = [...raw].sort(
+      (a, b) => (ADVENTURER_CLASSES[a.class]?.order ?? 99) - (ADVENTURER_CLASSES[b.class]?.order ?? 99)
+    )
+    return sorted.map((c) => ({
       id: c.id,
       slug: c.class ?? null,
       class: c.class ? fromSnakeCaseToTitleCase(c.class) : '—',

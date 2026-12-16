@@ -7,7 +7,7 @@ async function list(clubYearLabel = null, search = null, toBeAwardedAt = null) {
     if (clubYearLabel && toBeAwardedAt) {
       // Pending awards (not yet awarded) earned at earlier events of the same club year
       result = await sql`
-        SELECT DISTINCT a.id, a.name, a.level::text AS level, a.type::text AS type, a.link, a.patch_image_url
+        SELECT DISTINCT a.id, a.name, a.level::text AS level, a.level AS level_order, a.type::text AS type, a.link, a.patch_image_url
         FROM adv_db.awards_children AS ac
         JOIN adv_db.awards AS a ON ac.award_id = a.id
         JOIN adv_db.events AS src ON ac.event_id = src.id
@@ -17,39 +17,39 @@ async function list(clubYearLabel = null, search = null, toBeAwardedAt = null) {
           AND src.club_year_id = target.club_year_id
           AND src.event_date < target.event_date
           AND ac.awarded_on IS NULL
-        ORDER BY level ASC, a.name ASC`
+        ORDER BY level_order ASC, a.name ASC`
     } else if (clubYearLabel) {
       result = search
         ? await sql`
-            SELECT DISTINCT a.id, a.name, a.level::text AS level, a.type::text AS type, a.link, a.patch_image_url
+            SELECT DISTINCT a.id, a.name, a.level::text AS level, a.level AS level_order, a.type::text AS type, a.link, a.patch_image_url
             FROM adv_db.awards AS a
             JOIN adv_db.events_awards AS ea ON ea.award_id = a.id
             JOIN adv_db.events AS ev ON ea.event_id = ev.id
             JOIN adv_db.club_years AS cy ON ev.club_year_id = cy.id
             WHERE cy.label = ${clubYearLabel}
               AND a.name ILIKE ${'%' + search + '%'}
-            ORDER BY level ASC, a.name ASC
+            ORDER BY level_order ASC, a.name ASC
             LIMIT 10`
         : await sql`
-            SELECT DISTINCT a.id, a.name, a.level::text AS level, a.type::text AS type, a.link, a.patch_image_url
+            SELECT DISTINCT a.id, a.name, a.level::text AS level, a.level AS level_order, a.type::text AS type, a.link, a.patch_image_url
             FROM adv_db.awards AS a
             JOIN adv_db.events_awards AS ea ON ea.award_id = a.id
             JOIN adv_db.events AS ev ON ea.event_id = ev.id
             JOIN adv_db.club_years AS cy ON ev.club_year_id = cy.id
             WHERE cy.label = ${clubYearLabel}
-            ORDER BY level ASC, a.name ASC`
+            ORDER BY level_order ASC, a.name ASC`
     } else {
       result = search
         ? await sql`
             SELECT id, name, level::text AS level, type::text AS type, link, patch_image_url
-            FROM adv_db.awards
+            FROM adv_db.awards AS a
             WHERE name ILIKE ${'%' + search + '%'}
-            ORDER BY level ASC, name ASC
+            ORDER BY a.level ASC, name ASC
             LIMIT 10`
         : await sql`
             SELECT id, name, level::text AS level, type::text AS type, link, patch_image_url
-            FROM adv_db.awards
-            ORDER BY level ASC, name ASC`
+            FROM adv_db.awards AS a
+            ORDER BY a.level ASC, name ASC`
     }
     return Promise.all(
       result.map(async (a) => ({

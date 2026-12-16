@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { fromSnakeCaseToTitleCase } from '@/utils/stringUtils'
 import { fromDateOfBirthToAge } from '@/utils/dateUtils'
 import { filterByProps } from '@/utils/arrayUtils'
+import { ADVENTURER_CLASSES } from '@/utils/consts'
 
 export function transformChild(c, clubYear = null) {
   const base = {
@@ -37,8 +38,10 @@ function sortChildren(childrenList, by, direction) {
         return a.name.toLowerCase().localeCompare(b.name.toLowerCase()) * orderDirection
       case 'age':
         return (a.age - b.age) * orderDirection
-      case 'class':
-        return a.class.toLowerCase().localeCompare(b.class.toLowerCase()) * orderDirection
+      case 'class': {
+        const byClass = (ADVENTURER_CLASSES[a.classSlug]?.order ?? 99) - (ADVENTURER_CLASSES[b.classSlug]?.order ?? 99)
+        return byClass * orderDirection || a.name.toLowerCase().localeCompare(b.name.toLowerCase())
+      }
       case 'grade':
         return a.grade.toLowerCase().localeCompare(b.grade.toLowerCase()) * orderDirection
       default:
