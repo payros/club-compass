@@ -17,14 +17,14 @@ VALUES ('John', 'Doe', 'Peanuts', 'Asthma', 'Limited running due to asthma', 'ma
        ('James', 'Taylor', 'Shellfish', 'Hypertension', NULL, 'male', '2017-01-15'),
        ('Mia', 'Anderson', 'Eggs', 'Diabetes', 'Requires snack breaks for blood sugar', 'female', '2018-06-20');
 
-INSERT INTO staff (first_name, last_name, email, phone, background_check_expiration)
-VALUES ('Alice', 'Johnson', 'alice.johnson@example.com', '555-1234', '2024-08-15'),
-       ('Bob', 'Smith', 'bob.smith@example.com', '555-5678', '2024-09-20'),
-       ('Charlie', 'Brown', 'charlie.brown@example.com', '555-9012', '2024-10-10'),
-       ('Diana', 'Wilson', 'diana.wilson@example.com', '555-3456', '2024-11-05'),
-       ('Ethan', 'Moore', 'ethan.moore@example.com', '555-7890', '2024-12-10'),
-       ('Fiona', 'Taylor', 'fiona.taylor@example.com', '555-2345', '2024-07-15'),
-       ('Grace', 'Harper', 'grace.harper@example.com', '555-4321', '2025-06-01');
+INSERT INTO staff (first_name, last_name, email, phone, background_check_expiration, certificate_url)
+VALUES ('Alice', 'Johnson', 'alice.johnson@example.com', '555-1234', '2024-08-15', '/uploads/sample-certificate.pdf'),
+       ('Bob', 'Smith', 'bob.smith@example.com', '555-5678', '2024-09-20', NULL),
+       ('Charlie', 'Brown', 'charlie.brown@example.com', '555-9012', '2024-10-10', NULL),
+       ('Diana', 'Wilson', 'diana.wilson@example.com', '555-3456', '2024-11-05', NULL),
+       ('Ethan', 'Moore', 'ethan.moore@example.com', '555-7890', '2024-12-10', NULL),
+       ('Fiona', 'Taylor', 'fiona.taylor@example.com', '555-2345', '2024-07-15', NULL),
+       ('Grace', 'Harper', 'grace.harper@example.com', '555-4321', '2025-06-01', NULL);
 
 INSERT INTO club_years_staff (club_year_id, staff_id, staff_role)
 VALUES (1, 7, 'director'),
